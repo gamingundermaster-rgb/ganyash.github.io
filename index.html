@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kathmandu Quick Grocery Supply</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #item-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        #item-list li {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #item-list li strong {
+            display: block;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kathmandu Quick Grocery Supply</h1>
+        <p>List of grocery items available for delivery within a few hours in Kathmandu areas (e.g., Valley, Bagmati Province). Contact: your.email@example.com or +977-123456789.</p>
+    </header>
+    
+    <section id="add-item">
+        <h2>Add a New Grocery Item</h2>
+        <form id="item-form">
+            <label for="name">Item Name:</label>
+            <input type="text" id="name" required>
+            
+            <label for="price">Price (NPR):</label>
+            <input type="number" id="price" required min="1">
+            
+            <label for="description">Description:</label>
+            <textarea id="description" required></textarea>
+            
+            <label for="availability">Availability (e.g., "2 hours in Kathmandu Valley"):</label>
+            <input type="text" id="availability" required>
+            
+            <button type="submit">Add Item</button>
+        </form>
+    </section>
+    
+    <section id="item-list">
+        <h2>Available Items</h2>
+        <ul id="items"></ul>
+    </section>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('item-form');
+            const itemsList = document.getElementById('items');
+            const storageKey = 'groceryItems';
+
+            // Load items from localStorage
+            function loadItems() {
+                const items = JSON.parse(localStorage.getItem(storageKey)) || [];
+                itemsList.innerHTML = '';
+                items.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <strong>${item.name} - NPR ${item.price}</strong>
+                        <p>${item.description}</p>
+                        <em>${item.availability}</em>
+                    `;
+                    itemsList.appendChild(li);
+                });
+            }
+
+            // Add new item
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const price = document.getElementById('price').value;
+                const description = document.getElementById('description').value;
+                const availability = document.getElementById('availability').value;
+
+                const items = JSON.parse(localStorage.getItem(storageKey)) || [];
+                items.push({ name, price, description, availability });
+                localStorage.setItem(storageKey, JSON.stringify(items));
+
+                loadItems();
+                form.reset();
+            });
+
+            loadItems();
+        });
+    </script>
+</body>
+</html>
